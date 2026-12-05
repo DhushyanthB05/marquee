@@ -1,0 +1,77 @@
+{
+  "generated_at": "2026-12-05T20:04:31.429973+00:00",
+  "python": "3.14.4",
+  "dataset": {
+    "source": "MovieLens ml-latest-small (GroupLens Research)",
+    "ratings": 100836,
+    "users": 610,
+    "movies": 9742,
+    "sparsity_pct": 98.303
+  },
+  "models": {
+    "cf": {
+      "type": "item-item kNN, cosine on user-mean-centered ratings",
+      "k_eval": 20,
+      "k_export": 40,
+      "top_n_scorer": "positive-weighted likes clip(r-3,0,2), popularity tie-break"
+    },
+    "content": {
+      "type": "TF-IDF item-item neighbors + top-3-genre popularity ranker"
+    },
+    "svd": {
+      "type": "TruncatedSVD latent factors",
+      "dims": 32,
+      "explained_variance_eval": 0.3795,
+      "explained_variance_full": 0.3879
+    },
+    "hybrid_weights": {
+      "cf": 0.45,
+      "svd": 0.4,
+      "content": 0.15
+    },
+    "rmse_shrinkage": 3.0
+  },
+  "evaluation": {
+    "split": {
+      "test_fraction": 0.2,
+      "seed": 42,
+      "users_evaluated": 604,
+      "relevance_threshold": 3.5
+    },
+    "rmse": {
+      "global_mean": 1.0442213876611766,
+      "user_mean": 0.9429153248520956,
+      "item_mean": 0.9765470434631596,
+      "item_item_cf": 0.9206422668496752,
+      "svd": 0.9186841342960094
+    },
+    "ranking": {
+      "popularity": {
+        "precision@10": 0.10811258278145697,
+        "recall@10": 0.07323191532947129,
+        "ndcg@10": 0.13014295819765934
+      },
+      "content": {
+        "precision@10": 0.1122516556291391,
+        "recall@10": 0.07520368393688427,
+        "ndcg@10": 0.1351818136537019
+      },
+      "cf": {
+        "precision@10": 0.11953642384105961,
+        "recall@10": 0.08584284734283362,
+        "ndcg@10": 0.14413194474740745
+      },
+      "svd": {
+        "precision@10": 0.13278145695364238,
+        "recall@10": 0.09816428476866733,
+        "ndcg@10": 0.1763009627456426
+      },
+      "hybrid": {
+        "precision@10": 0.15380794701986755,
+        "recall@10": 0.1123353042534254,
+        "ndcg@10": 0.19766608749575915
+      }
+    },
+    "catalog_coverage_pct": 9.4
+  }
+}
