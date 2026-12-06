@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { useProfile } from "@/lib/profile";
 import { SearchPalette } from "@/components/SearchPalette";
 
@@ -35,20 +36,20 @@ export function Nav() {
         }`}
       >
         <div className="mx-auto flex max-w-7xl items-center gap-6 px-6 md:px-10">
-          <a href="/" className="group flex items-center gap-3">
+          <Link href="/" className="group flex items-center gap-3">
             <span className="font-display text-[1.65rem] leading-none tracking-[0.3em] text-cream transition-colors group-hover:text-amber-soft">
               MARQUEE
             </span>
             <span className="bulb-row hidden w-16 animate-bulb sm:block" />
-          </a>
+          </Link>
 
           <nav className="ml-auto hidden items-center gap-7 text-sm text-muted md:flex">
-            <a className="transition-colors hover:text-cream" href="/#for-you">
-              For You
-            </a>
-            <a className="transition-colors hover:text-cream" href="/#trending">
-              Trending
-            </a>
+            <Link className="transition-colors hover:text-cream" href="/">
+              Discover
+            </Link>
+            <Link className="transition-colors hover:text-cream" href="/watchlist">
+              Your list
+            </Link>
             <a className="transition-colors hover:text-cream" href="/#genres">
               Genres
             </a>

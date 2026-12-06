@@ -4,6 +4,7 @@ import { Bebas_Neue, Inter, Playfair_Display } from "next/font/google";
 import "./globals.css";
 
 import { Nav } from "@/components/Nav";
+import { SmoothScroll } from "@/components/SmoothScroll";
 import { TasteQuiz } from "@/components/TasteQuiz";
 import { ProfileProvider } from "@/lib/profile";
 
@@ -42,7 +43,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-full flex-col">
         <ProfileProvider>
           <Nav />
-          <main className="flex-1">{children}</main>
+          <SmoothScroll>
+            <main className="flex-1">{children}</main>
           <footer className="mt-24 border-t border-line/60 px-6 pb-12 pt-10 text-sm text-muted md:px-10">
             <div className="mx-auto flex max-w-7xl flex-col gap-6">
               <div className="flex items-center gap-3">
@@ -84,6 +86,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               </div>
             </div>
           </footer>
+          </SmoothScroll>
           <TasteQuiz />
         </ProfileProvider>
       </body>

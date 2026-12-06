@@ -125,9 +125,6 @@ export function DetailClient({ movie, similarCf, similarContent }: Props) {
                   </span>
                 </span>
                 {movie.runtime != null && <span>{movie.runtime} min</span>}
-                {movie.release && (
-                  <span>{new Date(movie.release).getFullYear()}</span>
-                )}
                 {movie.director && (
                   <span className="text-cream/80">dir. {movie.director}</span>
                 )}
