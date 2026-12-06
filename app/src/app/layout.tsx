@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { Bebas_Neue, Inter, Playfair_Display } from "next/font/google";
 import "./globals.css";
@@ -24,6 +24,10 @@ const playfair = Playfair_Display({
   style: ["normal", "italic"],
   variable: "--font-playfair",
 });
+
+export const viewport: Viewport = {
+  themeColor: "#0a0a0c",
+};
 
 export const metadata: Metadata = {
   title: {
@@ -80,7 +84,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               </p>
               <div className="flex items-center justify-between text-xs">
                 <span>© 2026 Marquee — a portfolio project.</span>
-                <Link className="hover:text-cream" href="/api/stats">
+                <Link className="hover:text-cream" href="/about">
                   Model card
                 </Link>
               </div>
