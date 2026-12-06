@@ -29,7 +29,7 @@ export function MovieCard({ movie, rank, reason, priority = false }: Props) {
         <div className="relative aspect-[2/3] overflow-hidden rounded-xl border border-line/80 bg-surface transition-all duration-300 ease-out group-hover:-translate-y-1.5 group-hover:border-amber/40 group-hover:shadow-[0_20px_50px_-12px_rgba(0,0,0,0.8),0_0_30px_-6px_rgba(232,163,61,0.25)]">
           {movie.poster ? (
             <Image
-              src={tmdbImage(movie.poster, "w500")!}
+              src={tmdbImage(movie.poster, "w342")!}
               alt=""
               fill
               sizes="188px"

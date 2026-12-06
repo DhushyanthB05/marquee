@@ -63,7 +63,7 @@ export function Hero({ movies }: { movies: MovieCard[] }) {
           >
             {active.backdrop && (
               <Image
-                src={tmdbImage(active.backdrop, "original")!}
+                src={tmdbImage(active.backdrop, "w1280")!}
                 alt=""
                 fill
                 priority

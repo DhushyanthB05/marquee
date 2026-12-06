@@ -42,7 +42,7 @@ export function DetailClient({ movie, similarCf, similarContent }: Props) {
         <motion.div className="absolute inset-0" style={{ y: backdropY }}>
           {movie.backdrop ? (
             <Image
-              src={tmdbImage(movie.backdrop, "original")!}
+              src={tmdbImage(movie.backdrop, "w1280")!}
               alt=""
               fill
               priority
